@@ -1,6 +1,7 @@
 package com.minecraft.core.util.list;
 
 import com.minecraft.core.Core;
+import com.minecraft.core.account.context.objects.academy.AcademyMetadata;
 import org.bukkit.ChatColor;
 
 import java.util.ArrayList;
@@ -28,11 +29,11 @@ public class StringUtil {
     static String LETTERS_UPPER_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     static String SYMBOLS_CHARS = "#$%*&_+=^?/";
     static String FULL_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-            /* letters */ + "abcdefghijklmnopqrstuvwxyz"
-            /* numeric */ + "0123456789"
-            /* symbols */ + "#$%*&_+=^?/";
+            + "abcdefghijklmnopqrstuvwxyz"
+            + "0123456789"
+            + "#$%*&_+=^?/";
     static String EXCLUSIVE_CHARS = "abcdefghijklmnopqrstuvwxyz"
-            /* numeric */ + "0123456789";
+            + "0123456789";
 
     public static String generateCode() {
         return generateCode(8);
@@ -77,13 +78,15 @@ public class StringUtil {
             if (ChatColor.stripColor(text).length() >= max || ChatColor.stripColor(text).endsWith(".")
                     || ChatColor.stripColor(text).endsWith("!")) {
                 lore.add(text);
-                if (text.endsWith(".") || text.endsWith("!"))
+                if (text.endsWith(".") || text.endsWith("!")) {
                     lore.add("");
+                }
                 text = color;
             }
             String toAdd = split[i];
-            if (toAdd.contains("§"))
+            if (toAdd.contains("§")) {
                 color = ChatColor.getLastColors(toAdd.toLowerCase());
+            }
             if (toAdd.contains("\n")) {
                 toAdd = toAdd.substring(0, toAdd.indexOf("\n"));
                 split[i] = split[i].substring(toAdd.length() + 1);
@@ -207,23 +210,21 @@ public class StringUtil {
             this.length = length;
         }
 
+        public static StringHelper getDefaultFontInfo(char c) {
+            return FONT_INFO_CACHE.getOrDefault(c, DEFAULT);
+        }
+
         public static String makeCenteredMotd(String message) {
             int messagePxSize = 0;
             boolean previousCode = false;
             boolean isBold = false;
-            char[] arrayOfChar;
-            int i = (arrayOfChar = message.toCharArray()).length;
-            for (int j = 0; j < i; j++) {
-                char c = arrayOfChar[j];
+            char[] arrayOfChar = message.toCharArray();
+            for (char c : arrayOfChar) {
                 if (c == '§') {
                     previousCode = true;
                 } else if (previousCode) {
                     previousCode = false;
-                    if ((c == 'l') || (c == 'L')) {
-                        isBold = true;
-                    } else {
-                        isBold = false;
-                    }
+                    isBold = (c == 'l') || (c == 'L');
                 } else {
                     StringHelper dFI = getDefaultFontInfo(c);
                     messagePxSize += (isBold ? dFI.getBoldLength() : dFI.getLength());
@@ -246,19 +247,13 @@ public class StringUtil {
             int messagePxSize = 0;
             boolean previousCode = false;
             boolean isBold = false;
-            char[] arrayOfChar;
-            int i = (arrayOfChar = message.toCharArray()).length;
-            for (int j = 0; j < i; j++) {
-                char c = arrayOfChar[j];
+            char[] arrayOfChar = message.toCharArray();
+            for (char c : arrayOfChar) {
                 if (c == '§') {
                     previousCode = true;
                 } else if (previousCode) {
                     previousCode = false;
-                    if ((c == 'l') || (c == 'L')) {
-                        isBold = true;
-                    } else {
-                        isBold = false;
-                    }
+                    isBold = (c == 'l') || (c == 'L');
                 } else {
                     StringHelper dFI = getDefaultFontInfo(c);
                     messagePxSize += (isBold ? dFI.getBoldLength() : dFI.getLength());
@@ -278,18 +273,18 @@ public class StringUtil {
         }
 
         public char getCharacter() {
-            return this.character;
+            return character;
         }
 
         public int getLength() {
-            return this.length;
+            return length;
         }
 
         public int getBoldLength() {
             if (this == SPACE) {
-                return this.getLength();
+                return getLength();
             }
-            return this.length + 1;
+            return length + 1;
         }
     }
 }

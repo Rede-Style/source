@@ -2,6 +2,10 @@ package com.minecraft.core.util;
 
 import com.google.common.base.Strings;
 import net.md_5.bungee.api.ChatColor;
+import net.md_5.bungee.api.entity.Player;
+import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.ItemMeta;
 
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
@@ -125,7 +129,7 @@ public class Util {
     public static String createProgressBar(ChatColor color, ChatColor otherColor, String symbol, int current, int max, int totalBars, boolean mColor) {
         float percent = (float) current / max;
 
-        percent = Math.min(percent, 1.0f);  // Garante que percent não passe de 1
+        percent = Math.min(percent, 1.0f);
         int progressBars = (int) (totalBars * percent);
 
         String progressBar = "";
@@ -144,14 +148,13 @@ public class Util {
         return progressBar;
     }
 
-    public static String createProgressBar(ChatColor color, ChatColor otherColor, String symbol, int current, int max, int totalBars, boolean mColor, int maxTeamLength) {
+    public static String createProgressBar(ChatColor color, ChatColor otherColor, String symbol, int current, int max, int totalBars, int maxTeamLength) {
         float percent = (float) current / max;
         int progressBars = (int) (totalBars * percent);
 
         String progressBarString = Strings.repeat(color + (mColor ? "§m" : "") + symbol, progressBars)
                 + Strings.repeat(otherColor + (mColor ? "§m" : "") + symbol, totalBars - progressBars);
 
-        // Limita o comprimento do progressBarString
         if (progressBarString.length() > maxTeamLength) {
             progressBarString = progressBarString.substring(0, maxTeamLength);
         }
@@ -159,10 +162,6 @@ public class Util {
         return progressBarString;
     }
 
-    /**
-     * Remove todos os itens do tipo PAPER com displayName do inventário do jogador.
-     * Essa limpeza é necessária após interações com Anvil para evitar itens fantasmas.
-     */
     public static void clearPaperDisplayNames(Player player) {
         for (int i = 0; i < 36; i++) {
             ItemStack item = player.getInventory().getItem(i);
